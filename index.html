@@ -68,8 +68,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
    <div class="plan b"><small>Plano B · se o Ipefy não atender</small><h3>Ferramenta própria no Facilities</h3><p>Construída para o GP, aproveitando os módulos de Gestão de Pessoas e da Central da Ipê que já existem.</p></div>
   </div>
   <div class="figs">
-   <div class="fig"><b>8 de 14</b><span>funções do Notion já existem no Ipefy</span></div>
-   <div class="fig"><b>4</b><span>existem em parte; 1 falta e 1 a confirmar</span></div>
+   <div class="fig"><b>8 de 13</b><span>funções do Notion já existem no Ipefy</span></div>
+   <div class="fig"><b>4</b><span>existem em parte; 1 não existe</span></div>
    <div class="fig hl"><b>40</b><span>cards de teste, 10 para cada pessoa</span></div>
    <div class="fig hl"><b>31/03</b><span>Notion cancelado, com backup</span></div>
   </div>
@@ -308,7 +308,7 @@ ol.how{margin:0;padding-left:22px}ol.how li{margin:6px 0}
   <div class="dec" id="dec"></div>
   <div class="grid2">
    <div class="box"><h3>Cuidados na migração</h3><ul><li>Nenhum processo é excluído: todos seguem na nova ferramenta, mas o histórico dos marcados como "só no backup" não é migrado</li><li>Revisar com o Alexandre os dados sensíveis</li><li>Levar também a página da transição e o cronograma de Descrição de Cargos, que estão no Notion</li><li>Fazer o backup completo antes de 31/03</li></ul></div>
-   <div class="box"><h3>Ainda a confirmar no teste</h3><ul><li>Se o Ipefy calcula sozinho as datas de 40 e 80 dias ou se o cálculo continua na planilha</li><li>Se as notificações do Ipefy chegam como a Bianca pediu</li><li>Quando fica pronta a opção de mais de um responsável por card, que o TI está desenvolvendo</li><li>Se os Guias de Trabalho da Central da Ipê podem receber os passo a passo, como o de R&amp;S</li></ul></div>
+   <div class="box"><h3>Ainda a confirmar no teste</h3><ul><li>Se o Ipefy calcula sozinho as datas de 40 e 80 dias ou se o cálculo continua na planilha</li><li>Se as notificações do Ipefy chegam como a Bianca pediu</li><li>Quando fica pronta a opção de mais de um responsável por card, que o TI está desenvolvendo</li></ul></div>
   </div>
  </div>
 </section>
@@ -362,10 +362,9 @@ const comp=[
  ['Links e anexos',2,'Campos Anexo e URL','tem'],
  ['Comentários e @menções',2,'Aba Comentários, com @menção às colegas e imagens coladas','tem'],
  ['Fotos e vídeos',1,'Campo Anexo e imagens nos comentários; vídeo só como anexo','parcial'],
- ['Campos próprios',1,'23 tipos de campo','tem'],
- ['Páginas de processo com passo a passo',1,'Fora do Ipefy; talvez nos Guias de Trabalho da Central da Ipê','conf']];
+ ['Campos próprios',1,'23 tipos de campo','tem']];
 let filt='todas';
-const fl=[['todas','Todas'],['tem','Tem'],['parcial','Parcial'],['nao','Não encontrado'],['conf','A confirmar']];
+const fl=[['todas','Todas'],['tem','Tem'],['parcial','Parcial'],['nao','Não encontrado']];
 function drawComp(){
  $('filters').innerHTML=fl.map(f=>{const n=f[0]==='todas'?comp.length:comp.filter(c=>c[3]===f[0]).length;return `<button type="button" data-f="${f[0]}" aria-pressed="${filt===f[0]}">${f[1]} · ${n}</button>`}).join('');
  $('comp').innerHTML=comp.filter(c=>filt==='todas'||c[3]===filt).map(c=>`<div class="row"><b>${c[0]} <span class="votes">· ${c[1]} ${c[1]>1?'votos':'voto'}</span></b><span class="via">${c[2]}</span><span class="st ${c[3]}">${S[c[3]]}</span></div>`).join('');
@@ -416,15 +415,12 @@ $('gaps').innerHTML=[
  ['Linha do tempo','Não existe no Ipefy; hoje usamos para cronogramas de projeto.'],
  ['Base por ano','Teria de ser um board com etiqueta de ano ou um board por ciclo.'],
  ['Lista das minhas tarefas','Não há tela de "minhas tarefas"; só a Tabela filtrada por responsável.'],
- ['Páginas de passo a passo','O Ipefy não tem páginas de texto, como o Processo de R&S.'],
  ['Fotos e vídeos no card','Imagens nos comentários e anexos; vídeo só como arquivo.']].map(g=>`<div class="gap"><b>${g[0]}</b><span>${g[1]}</span></div>`).join('');
 
 $('dec').innerHTML=[
  ['Critério de decisão','Validar as faixas de nota que definem Ipefy, Ipefy com ajustes ou ferramenta própria.'],
- ['Linha do tempo','Usamos o Calendário com início e fim, ou um cronograma fora da ferramenta?'],
  ['Organização por ano','Cada processo vira um board único com etiqueta de ano, ou um board por ciclo?'],
  ['Histórico que fica só no backup','Fechar a lista de processos que seguem sem levar o histórico, como Feiras, Aniversariantes, Ipê Talk, Ipê Tour e Contínuas/processuais.'],
- ['Páginas de passo a passo','Ficam nos Guias de Trabalho da Central da Ipê, ou em outro lugar?'],
  ['Lista das minhas tarefas','Usamos a Tabela filtrada por responsável ou pedimos a melhoria no board Evolução Ipefy?']].map(d=>`<div class="d"><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join('');
 
 $('road').innerHTML=[
