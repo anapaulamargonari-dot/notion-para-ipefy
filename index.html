@@ -224,6 +224,16 @@ ol.how{margin:0;padding-left:22px}ol.how li{margin:6px 0}
 .func ol li{margin:4px 0}
 .opt{margin-left:8px;background:var(--warn);color:#2e1b00;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;white-space:nowrap}
 .optnote{margin-top:12px;background:#fff6e5;border:1px solid #f0c068;border-radius:12px;padding:12px 14px;font-size:15px}
+.fb{flex:1}
+.dot{flex:none;width:22px;height:22px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-size:13px;color:#fff;margin-top:2px}
+.dot.on{background:var(--pink);border-color:var(--pink)}
+.sc{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.sc button{min-width:44px;min-height:44px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-weight:700}
+.sc button[aria-pressed=true]{background:var(--pink);color:#fff;border-color:var(--pink)}
+.cm,.func .cm{width:100%;height:auto;margin-top:8px;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);accent-color:auto}
+.panel{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0}
+.panel select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.avg{font-weight:700;color:var(--pink)}
 .func{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
 .func input{width:20px;height:20px;margin-top:2px;accent-color:var(--pink);flex:none}
 .func label{cursor:pointer}
@@ -252,12 +262,39 @@ ol.how{margin:0;padding-left:22px}ol.how li{margin:6px 0}
    </div>
    <div>
     <h3>Tutoriais e meu andamento</h3>
-    <p class="small">Clique em cada funcionalidade para ver o passo a passo; o mesmo tutorial está no card do Ipefy. Marque o que já testou: fica salvo só neste navegador, e a nota vai no card.</p>
+    <p class="small">Clique em cada funcionalidade para ver o passo a passo; o mesmo tutorial está no card do Ipefy. Escolha seu nome e dê a nota de cada teste logo abaixo do tutorial. As notas entram sozinhas no Resultado do teste, mais abaixo. A nota também vai no card do Ipefy.</p>
+    <div class="panel"><label for="quem">Seu nome</label><select id="quem"><option value="">Escolha</option><option>Ana Paula</option><option>Ana Flávia</option><option>Bianca</option><option>Lorrayne</option></select><span class="avg" id="media"></span><button class="play" id="copiar" type="button">Copiar minhas notas</button></div>
+    <p class="small" id="okmsg" aria-live="polite"></p>
+    <textarea id="saida" class="cm" rows="6" hidden aria-label="Resumo das notas"></textarea>
     <div class="prog"><i id="bar"></i></div>
     <p class="small" id="cnt"></p>
     <div class="funcs" id="funcs"></div>
    </div>
   </div>
+ </div>
+</section>
+
+<style>
+.rt{width:100%;border-collapse:collapse;margin-top:16px;min-width:600px}
+.rt th,.rt td{padding:10px 8px;border-bottom:1px solid var(--line);text-align:center}
+.rt th{font-size:14px;color:var(--soft);font-weight:600}
+.rt th:first-child,.rt td:first-child{text-align:left}
+.rt td.lo{color:var(--pink);font-weight:700}
+.rt td.av{font-weight:700}
+.rdec{margin-top:18px;border-radius:14px;padding:16px 18px;font-size:17px}
+.rdec:empty{display:none}
+.rdec.go{background:#e6f8ef;border:1px solid #7bc9a2}
+.rdec.mid{background:#fff6e5;border:1px solid #f0c068}
+.rdec.no{background:var(--tint);border:1px solid #f08aa8}
+</style>
+<section class="band" id="resultado">
+ <div class="wrap">
+  <h2>Resultado do teste</h2>
+  <p class="lead" id="rlead">As notas aparecem aqui assim que cada pessoa escolhe o nome e dá a primeira nota.</p>
+  <div class="figs" id="rfigs"></div>
+  <div class="rdec" id="rdec"></div>
+  <div class="scroll"><table class="rt"><thead><tr><th>Funcionalidade</th><th>Ana Paula</th><th>Ana Flávia</th><th>Bianca</th><th>Lorrayne</th><th>Média</th></tr></thead><tbody id="rbody"></tbody></table></div>
+  <p class="small" id="rnote" style="margin-top:12px"></p>
  </div>
 </section>
 
@@ -275,7 +312,7 @@ ol.how{margin:0;padding-left:22px}ol.how li{margin:6px 0}
 .gap span{font-size:14px;color:var(--soft)}
 @media(max-width:820px){.crit{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="planob">
+<section class="band alt" id="planob">
  <div class="wrap">
   <h2>Como o teste decide entre o Ipefy e a ferramenta própria</h2>
   <p class="lead">Critério proposto, para validar com o time antes do fim do teste. Ele usa as notas de 1 a 5 dadas nos cards.</p>
@@ -301,7 +338,7 @@ ol.how{margin:0;padding-left:22px}ol.how li{margin:6px 0}
 .d h3{font-size:18px;margin-bottom:8px}
 .d p{color:var(--soft);font-size:15px;margin:0}
 </style>
-<section class="band alt" id="decisoes">
+<section class="band" id="decisoes">
  <div class="wrap">
   <h2>Decisões antes de 19/01</h2>
   <p class="lead">A construção da estrutura começa em 19/01/2027, no Ipefy ou no plano B. Estes pontos precisam estar decididos até lá.</p>
@@ -323,7 +360,7 @@ ol.how{margin:0;padding-left:22px}ol.how li{margin:6px 0}
 .ph .tag{position:absolute;top:-11px;left:14px;background:var(--pink);color:#fff;font-size:13px;font-weight:700;padding:1px 10px;border-radius:99px}
 @media(max-width:820px){.road{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section class="band" id="cronograma">
+<section class="band alt" id="cronograma">
  <div class="wrap">
   <h2>Quatro fases até o Notion sair</h2>
   <p class="lead">Estamos na fase 1. Atenção às férias de 04 a 18/01 e a fevereiro, o mês mais cheio.</p>
@@ -334,7 +371,7 @@ ol.how{margin:0;padding-left:22px}ol.how li{margin:6px 0}
 <script>
 {
 const $=id=>document.getElementById(id);
-const secs=[['proposta','Proposta'],['uso','Uso hoje'],['ipefy','O Ipefy'],['comparacao','Comparação'],['automacoes','Automações'],['teste','Teste'],['planob','Decisão e plano B'],['decisoes','Decisões'],['cronograma','Cronograma']];
+const secs=[['proposta','Proposta'],['uso','Uso hoje'],['ipefy','O Ipefy'],['comparacao','Comparação'],['automacoes','Automações'],['teste','Teste'],['resultado','Resultado'],['planob','Decisão e plano B'],['decisoes','Decisões'],['cronograma','Cronograma']];
 $('tabs').innerHTML=secs.map(s=>`<a href="#${s[0]}" data-s="${s[0]}">${s[1]}</a>`).join('');
 const links=[...document.querySelectorAll('#tabs a')];
 const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle('on',a.dataset.s===e.target.id))})},{rootMargin:'-40% 0px -55% 0px'});
@@ -404,12 +441,51 @@ $('scale').innerHTML=['Não atende','Atende pouco','Atende','Atende bem','Atende
 
 const tut=[["Kanban e fases",false,["No Facilities, abra Ipefy no menu lateral e entre no board Teste do Ipefy – GP.","Na visão Kanban, ache os seus cards na coluna A testar. A lupa no topo busca pelo seu nome.","Arraste um card para Em teste. Outro jeito: abra o card e use \"Mover card para fase\", à direita.","Repare no rodapé do card: tempo no board, tempo na fase e dias sem atualização.","Compare com o quadro por status (A realizar, Em andamento, Concluído) do Notion."]],["Responsável, prioridade e data",false,["Abra este card clicando no título.","Role até \"Dados do card\".","Mude a prioridade (Baixa, Normal, Alta ou Urgente), ajuste a data de vencimento e clique em Salvar.","Volte ao Kanban e veja a contagem regressiva \"Vence em…\" no card.","Hoje cada card tem um responsável; a opção de mais de um está em desenvolvimento pelo TI."]],["Checklist e modelo de card",false,["No card, abra a aba Checklists.","Crie um checklist com 3 passos e marque um como feito.","Abra \"Formulário Inicial\" e as fases do card para ver os campos que ele já traz.","Para ver um modelo completo, abra um card do board Recrutamento e Seleção: a fase Divulgação já vem com checklist.","Avalie se isso substitui os modelos de card do Notion."]],["Calendário e Google Agenda",false,["Confira se o card tem data de vencimento (todos os cards do teste vencem em 18/01).","No topo do board, troque a visão de Kanban para Calendário.","Ache o card no dia 18/01.","Na visão Calendário, procure a opção de conectar o Google Agenda e veja se o card aparece na sua agenda.","Compare com a agenda e a linha do tempo do Notion."]],["Tabela, filtros e busca",false,["No topo do board, troque a visão para Tabela.","Clique no funil e filtre por responsável e por fase.","Use a lupa para buscar um card pelo título ou pelo número (#).","Pense em como você acharia uma ação do ano passado e se isso substitui as bases por ano do Notion."]],["Comentários, @menções e anexos",false,["No card, abra a aba Comentários.","Digite @ e o nome de uma colega, escolha na lista e clique em Enviar.","Cole um print direto na caixa de comentário (Ctrl+V).","Mova o card para Em teste e use o campo \"Anexo de teste\" para enviar um arquivo.","Pergunte à colega se ela recebeu o aviso da menção."]],["Tarefas dentro de um projeto",false,["Escolha um projeto real com várias tarefas, como GPTW, Ipê Tour ou Onboarding.","Neste card, monte as tarefas do projeto como checklist.","Para uma tarefa maior, crie um card novo pelo botão + do board.","Avalie se dá para acompanhar o projeto sem a linha do tempo do Notion."]],["Automações",true,["No board, clique na engrenagem (configurações) e abra a aba Automações.","Clique em Criar Automação e dê o nome \"Teste – seu nome\".","Em Gatilho, escolha Card Movido. Se houver condição de fase, escolha Concluído.","Em Ações, clique em Adicionar, escolha Enviar Notificação e selecione você.","Salve, mova um card seu para Concluído e veja se o aviso chega. O resultado aparece em Logs de Execução.","Esta etapa é opcional: se preferir não testar, escolha a nota \"Não testei – preciso de apoio\" e combine um horário com a Ana Paula."]],["Relatórios, painéis e SLA",false,["No topo do board, troque a visão para Relatórios e veja total de cards, em andamento, concluídos e cards por responsável.","Abra Painéis e tente montar um gráfico.","No board Recrutamento e Seleção, abra um card de vaga e veja o \"SLA da vaga (21 dias úteis)\".","Avalie se isso substitui o painel de OKR do Notion."]],["Notificações e minhas tarefas",false,["Veja se você recebeu aviso no Ipefy, no e-mail ou no Slack quando uma colega mencionou você ou quando um card seu mudou.","No topo do board, troque para Tabela e filtre por responsável igual a você.","Ordene pela data de vencimento.","Avalie se isso serve como a sua lista de tarefas."]]];
 const funcs=tut.map(t=>t[0]);
-let done=[];
-try{done=JSON.parse(localStorage.getItem('ipefy-teste')||'[]')}catch(e){done=[]}
-function upd(){$('bar').style.width=(done.length/funcs.length*100)+'%';$('cnt').textContent=`${done.length} de ${funcs.length} testadas`}
-$('funcs').innerHTML=tut.map((t,i)=>`<div class="func"><input type="checkbox" id="f${i}" aria-label="Testei ${t[0]}" ${done.includes(i)?'checked':''}><details><summary>${String(i+1).padStart(2,'0')} · ${t[0]}${t[1]?'<span class="opt">Opcional</span>':''}</summary><ol>${t[2].map(x=>`<li>${x}</li>`).join('')}</ol></details></div>`).join('');
-upd();
-$('funcs').addEventListener('change',e=>{const i=+e.target.id.slice(1);done=e.target.checked?[...new Set([...done,i])]:done.filter(x=>x!==i);try{localStorage.setItem('ipefy-teste',JSON.stringify(done))}catch(err){}upd()});
+let st={n:{},c:{},q:''};
+try{st=Object.assign(st,JSON.parse(localStorage.getItem('ipefy-notas')||'{}'))}catch(e){}
+const NT='Não testei';
+const P=[['ana-paula','Ana Paula'],['ana-flavia','Ana Flávia'],['bianca','Bianca'],['lorrayne','Lorrayne']];
+const IND=[0,1,2,3,6];
+const esc=x=>String(x).replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+const pad=i=>String(i+1).padStart(2,'0');
+const fmt=x=>x.toFixed(1).replace('.',',');
+const okv=v=>v===NT||(Number.isInteger(v)&&v>=1&&v<=5);
+const myId=()=>(P.find(p=>p[1]===st.q)||[])[0];
+let db=null,all={},pt=0;
+function push(){if(!db||!myId())return;clearTimeout(pt);pt=setTimeout(()=>{db.doc('notas/'+myId()).set({nome:st.q,n:st.n,c:st.c,em:new Date().toISOString()}).catch(()=>{$('okmsg').textContent='Não consegui enviar ao resultado do time agora. Suas notas continuam salvas aqui.'})},600)}
+const save=()=>{try{localStorage.setItem('ipefy-notas',JSON.stringify(st))}catch(e){}push();if(!db)results()};
+function upd(){const ks=Object.keys(st.n);const nums=ks.map(k=>st.n[k]).filter(v=>typeof v==='number');$('bar').style.width=(ks.length/tut.length*100)+'%';$('cnt').textContent=`${ks.length} de ${tut.length} testes com nota`;$('media').textContent=nums.length?`Sua média: ${fmt(nums.reduce((a,b)=>a+b,0)/nums.length)}`:''}
+function drawF(){$('funcs').innerHTML=tut.map((t,i)=>{const v=st.n[i];const opts=[1,2,3,4,5].concat(t[1]?[NT]:[]);return `<div class="func"><span class="dot${v!==undefined?' on':''}" aria-hidden="true">${v!==undefined?'✓':''}</span><div class="fb"><details><summary>${pad(i)} · ${t[0]}${t[1]?'<span class="opt">Opcional</span>':''}</summary><ol>${t[2].map(x=>`<li>${x}</li>`).join('')}</ol></details><div class="sc" role="group" aria-label="Nota de ${t[0]}">${opts.map(o=>`<button type="button" data-i="${i}" data-v="${o}" aria-pressed="${v===o}">${o===NT?'Não testei – preciso de apoio':o}</button>`).join('')}</div><input class="cm" id="c${i}" data-i="${i}" placeholder="Comentário (opcional)" value="${esc(st.c[i]||'')}"></div></div>`}).join('');upd()}
+function results(){
+ const src=db?all:(myId()?{[myId()]:st}:{});
+ const rows=tut.map((t,i)=>{const vals=P.map(p=>{const v=src[p[0]]&&src[p[0]].n?src[p[0]].n[i]:undefined;return okv(v)?v:undefined});const nums=vals.filter(v=>typeof v==='number');return {t,vals,avg:nums.length?nums.reduce((a,b)=>a+b,0)/nums.length:null}});
+ const allNums=rows.flatMap(r=>r.vals.filter(v=>typeof v==='number'));
+ const given=rows.reduce((a,r)=>a+r.vals.filter(v=>v!==undefined).length,0);
+ const nts=rows.reduce((a,r)=>a+r.vals.filter(v=>v===NT).length,0);
+ const people=P.filter(p=>src[p[0]]&&Object.keys(src[p[0]].n||{}).length).length;
+ const g=allNums.length?allNums.reduce((a,b)=>a+b,0)/allNums.length:null;
+ $('rbody').innerHTML=rows.map((r,i)=>`<tr><td>${pad(i)} · ${esc(r.t[0])}</td>${r.vals.map(v=>`<td class="${typeof v==='number'&&v<3?'lo':''}">${v===undefined?'–':v===NT?'Não testei':v}</td>`).join('')}<td class="av${r.avg!==null&&r.avg<3?' lo':''}">${r.avg===null?'–':fmt(r.avg)}</td></tr>`).join('');
+ $('rfigs').innerHTML=`<div class="fig hl"><b>${g===null?'–':fmt(g)}</b><span>média geral</span></div><div class="fig"><b>${people} de 4</b><span>pessoas com notas</span></div><div class="fig"><b>${given} de 40</b><span>notas dadas</span></div><div class="fig"><b>${nts}</b><span>"não testei" em automações</span></div>`;
+ const d=$('rdec');
+ if(g===null){d.className='rdec';d.textContent='';}
+ else{const low=IND.filter(i=>rows[i].avg!==null&&rows[i].avg<3).map(i=>tut[i][0]);const parcial=given<40?'Resultado parcial: ':'';
+  if(g>=3.5&&!low.length){d.className='rdec go';d.textContent=`${parcial}pelo critério proposto, seguir com o Ipefy (média ${fmt(g)} e nenhuma função indispensável abaixo de 3).`}
+  else if(g>=3.5){d.className='rdec mid';d.textContent=`${parcial}pelo critério proposto, Ipefy com ajustes. Média ${fmt(g)}, mas abaixo de 3 em: ${low.join(', ')}.`}
+  else{d.className='rdec no';d.textContent=`${parcial}pelo critério proposto, ferramenta própria no Facilities (média ${fmt(g)}, abaixo de 3,5).`}}
+ $('rnote').textContent=db?'Atualiza sozinho quando alguém dá ou muda uma nota. Funções em rosa ficaram abaixo de 3. "Não testei" não entra na média.':'Nesta versão da página aparecem só as suas notas. O resultado do time aparece na página do Claude; aqui, use Copiar minhas notas e envie para a Ana Paula.';
+}
+drawF();results();
+$('funcs').addEventListener('click',e=>{const b=e.target.closest('.sc button');if(!b)return;if(!st.q){$('okmsg').textContent='Escolha seu nome acima para a nota entrar no resultado do time.'}const i=+b.dataset.i,v=b.dataset.v===NT?NT:+b.dataset.v;if(st.n[i]===v)delete st.n[i];else st.n[i]=v;const on=st.n[i]!==undefined;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(on&&x===b)));const d=b.closest('.func').querySelector('.dot');d.classList.toggle('on',on);d.textContent=on?'✓':'';upd();save()});
+$('funcs').addEventListener('input',e=>{if(e.target.classList.contains('cm')){st.c[e.target.dataset.i]=e.target.value;save()}});
+$('quem').value=st.q||'';
+$('quem').addEventListener('change',e=>{st.q=e.target.value;$('okmsg').textContent='';if(db&&all[myId()]&&!Object.keys(st.n).length){st.n={...all[myId()].n};st.c={...(all[myId()].c||{})};drawF()}save()});
+$('copiar').addEventListener('click',async()=>{const lines=tut.map((t,i)=>{const v=st.n[i];return `${pad(i)} · ${t[0]}: ${v===undefined?'sem nota':v}${st.c[i]?' – '+st.c[i]:''}`});const txt=`Teste do Ipefy – ${st.q||'sem nome'}\n${lines.join('\n')}\n${$('media').textContent}`;try{await navigator.clipboard.writeText(txt);$('saida').hidden=true;$('okmsg').textContent='Notas copiadas.'}catch(err){$('saida').hidden=false;$('saida').value=txt;$('saida').select();$('okmsg').textContent='Não deu para copiar sozinho: selecione o texto abaixo e copie.'}});
+(async()=>{try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){db=null}
+ if(!db){results();return}
+ results();
+ const tm=setTimeout(()=>{$('rnote').textContent='O resultado do time está demorando para carregar. Suas notas continuam salvas aqui.'},10000);
+ db.collection('notas').onSnapshot(snap=>{clearTimeout(tm);const x={};snap.docs.forEach(d=>{const v=d.data();const id=(P.find(p=>p[1]===v.nome)||[])[0];if(id)x[id]=v});all=x;const id=myId();if(id&&all[id]&&!Object.keys(st.n).length&&!(snap.metadata&&snap.metadata.fromCache)){st.n={...all[id].n};st.c={...(all[id].c||{})};try{localStorage.setItem('ipefy-notas',JSON.stringify(st))}catch(e){}drawF()}results()},()=>{clearTimeout(tm);$('rnote').textContent='Não consegui carregar o resultado do time agora.'});
+})();
 
 $('gaps').innerHTML=[
  ['Linha do tempo','Não existe no Ipefy; hoje usamos para cronogramas de projeto.'],
