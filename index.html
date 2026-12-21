@@ -143,10 +143,11 @@ nav.tabs a.on{background:var(--ink);color:#fff;font-weight:600}
   <p class="lead">O trabalho fica em boards (pipes) com fases. Cada demanda é um card que anda entre as fases.</p>
   <div class="views" id="views"></div>
   <div class="grid3">
-   <div class="box"><h3>Dentro do card</h3><ul><li>Formulário inicial e campos próprios de cada fase, que já vêm prontos</li><li>Responsável, prioridade e data de vencimento</li><li>Checklists, histórico, comentários com @menção e imagens</li><li>Tempo no board, tempo na fase e dias sem atualização</li></ul></div>
+   <div class="box"><h3>Dentro do card</h3><ul><li>Formulário inicial e campos próprios de cada fase, que já vêm prontos</li><li>Responsável, prioridade e data de vencimento</li><li>Hoje, um responsável por card; mais de um está em desenvolvimento pelo TI</li><li>Checklists, histórico, comentários com @menção e imagens</li><li>Tempo no board, tempo na fase e dias sem atualização</li></ul></div>
    <div class="box"><h3>Configurações do board</h3><ul><li>23 tipos de campo, inclusive conexão com outro board</li><li>Campos condicionais e campos liberados só na própria fase</li><li>Etiquetas, formulários públicos, modelos de e-mail e webhooks</li><li>Título do card puxado de um campo</li></ul></div>
    <div class="box"><h3>Prazos e acesso</h3><ul><li>Cronômetro de SLA em horário útil (seg a sex, 9h–12h e 13h–18h), com feriados</li><li>Até 5 avisos no Slack por cronômetro</li><li>Cards enviados ao Google Agenda de quem conectar</li><li>Board privado, com papéis de administrador, membro e visualizador</li></ul></div>
   </div>
+  <div style="margin-top:16px;border:2px solid var(--pink);background:var(--tint);border-radius:14px;padding:18px"><b style="display:block;font-size:18px;margin-bottom:4px">Em desenvolvimento pelo TI</b><span>Mais de uma pessoa responsável na mesma atividade. Hoje cada card do Ipefy aceita só um responsável; com a melhoria, atividades feitas em dupla ou em grupo ficam com todas as responsáveis no card.</span></div>
  </div>
 </section>
 
@@ -300,7 +301,7 @@ ol.how{margin:0;padding-left:22px}ol.how li{margin:6px 0}
   <div class="dec" id="dec"></div>
   <div class="grid2">
    <div class="box"><h3>Cuidados na migração</h3><ul><li>Nenhum processo é excluído: todos seguem na nova ferramenta, mas o histórico dos marcados como "só no backup" não é migrado</li><li>Revisar com o Alexandre os dados sensíveis</li><li>Levar também a página da transição e o cronograma de Descrição de Cargos, que estão no Notion</li><li>Fazer o backup completo antes de 31/03</li></ul></div>
-   <div class="box"><h3>Ainda a confirmar no teste</h3><ul><li>Se o Ipefy calcula sozinho as datas de 40 e 80 dias ou se o cálculo continua na planilha</li><li>Se as notificações do Ipefy chegam como a Bianca pediu</li><li>Se os Guias de Trabalho da Central da Ipê podem receber os passo a passo, como o de R&amp;S</li></ul></div>
+   <div class="box"><h3>Ainda a confirmar no teste</h3><ul><li>Se o Ipefy calcula sozinho as datas de 40 e 80 dias ou se o cálculo continua na planilha</li><li>Se as notificações do Ipefy chegam como a Bianca pediu</li><li>Quando fica pronta a opção de mais de um responsável por card, que o TI está desenvolvendo</li><li>Se os Guias de Trabalho da Central da Ipê podem receber os passo a passo, como o de R&amp;S</li></ul></div>
   </div>
  </div>
 </section>
@@ -343,7 +344,7 @@ $('views').innerHTML=[['Kanban','Cards em colunas por fase'],['Tabela','Lista co
 const S={tem:'Tem',parcial:'Parcial',nao:'Não encontrado',conf:'A confirmar'};
 const comp=[
  ['Quadro por status',3,'Kanban por fases','tem'],
- ['Responsável e data no card',3,'Campos Responsável, Data de vencimento e Prioridade','tem'],
+ ['Responsável e data no card',3,'Campos Responsável, Data de vencimento e Prioridade. Hoje é um responsável por card; mais de um está em desenvolvimento pelo TI','tem'],
  ['Checklist no card',3,'Aba Checklists e campo do tipo Checklist','tem'],
  ['Modelos de card',3,'Formulário inicial e campos de cada fase, que já vêm no card','tem'],
  ['Agenda',3,'Visão Calendário, com envio dos cards para o Google Agenda de quem conectar','tem'],
