@@ -120,12 +120,12 @@ nav.tabs a.on{background:var(--ink);color:#fff;font-weight:600}
   <div class="tiers" id="tiers"></div>
   <div class="grid3">
    <div><h3>Processos usados por todas</h3><div class="chips"><span class="chip">Aniversariantes do mês</span><span class="chip">Eventos e ações</span><span class="chip">Contínuas/processuais</span></div></div>
-   <div><h3>Candidatos a ficar só no backup</h3><div class="chips"><span class="chip">Feiras</span><span class="chip">Aniversariantes</span><span class="chip">Ipê Talk</span><span class="chip">Ipê Tour</span><span class="chip">Contínuas/processuais</span></div></div>
+   <div><h3>Continuam, mas sem levar o histórico</h3><div class="chips"><span class="chip">Feiras</span><span class="chip">Aniversariantes</span><span class="chip">Ipê Talk</span><span class="chip">Ipê Tour</span><span class="chip">Contínuas/processuais</span><span class="chip">Jovens Aprendizes</span><span class="chip">Multiplica IA</span><span class="chip">Onboarding</span></div><p class="small" style="margin-top:8px">Nenhum processo será excluído. O histórico destes fica só no backup do Notion.</p></div>
    <div><h3>Pedidos nas respostas abertas</h3><div class="chips"><span class="chip">Card simples (Ana Flávia)</span><span class="chip">Manter a automação de 40 e 80 dias (Ana Flávia)</span><span class="chip">Notificações (Bianca)</span><span class="chip">Lista das minhas tarefas (Bianca)</span></div></div>
   </div>
   <div class="grid2">
    <div class="box"><h3>Perfis de uso</h3><ul><li><b>Ana Flávia:</b> usa mais funções, como tabela, filtros, base por ano, n8n, rotinas e histórico.</li><li><b>Ana Paula:</b> única que usa bastante links e anexos, campos próprios e e-mail automático.</li><li><b>Bianca:</b> única que usa bastante fotos, vídeos e comentários.</li></ul></div>
-   <div class="box"><h3>Pontos que não batem na pesquisa</h3><ul><li>Ana Flávia marcou que não usa e-mail automático nem o card de 40/80 dias, mas pôs o e-mail como indispensável e descreveu a automação de 40/80 dias como essencial. Ela provavelmente usa via n8n.</li><li>Alguns processos em uso foram para o backup, como Feiras, Aniversariantes, Jovens Aprendizes, Multiplica IA e Onboarding. Falta confirmar se vão acabar.</li></ul></div>
+   <div class="box"><h3>Esclarecimentos da pesquisa</h3><ul><li>Ana Flávia marcou que não usa e-mail automático nem o card de 40/80 dias, mas pôs o e-mail como indispensável e descreveu a automação de 40/80 dias como essencial. Ela provavelmente usa via n8n.</li><li>"Só no backup" quer dizer que o histórico não será migrado. Feiras, Aniversariantes, Jovens Aprendizes, Multiplica IA, Onboarding e os demais seguem sendo acompanhados na nova ferramenta.</li></ul></div>
   </div>
  </div>
 </section>
@@ -283,7 +283,7 @@ ol.how{margin:0;padding-left:22px}ol.how li{margin:6px 0}
    <div class="box"><h3>O que o Facilities já tem para o plano B</h3><ul><li><b>Gestão de Pessoas:</b> colaboradores, times, base e painel de cargos, ciclos de avaliação e OKRs</li><li><b>Central da Ipê:</b> aniversariantes, eventos, onboarding, quem está de férias, quadro de colaboradores e guias de trabalho</li></ul></div>
    <div class="box"><h3>O que pesa contra o plano B</h3><ul><li>Precisa de desenvolvimento, e o Notion sai em 31/03/2027</li><li>Fevereiro é o mês mais cheio: go-live da InHire, vagas de Marketing, conversas de cargos e Carnaval</li><li>Automações, SLA e relatórios teriam de ser construídos do zero</li></ul></div>
   </div>
-  <p class="small" style="margin-top:16px">A Central da Ipê já mostra Aniversariantes, Eventos e Onboarding. Isso reforça a ideia de deixar parte desses processos só no backup.</p>
+  <p class="small" style="margin-top:16px">A Central da Ipê já mostra Aniversariantes, Eventos e Onboarding, o que pode apoiar esses processos na nova ferramenta.</p>
  </div>
 </section>
 
@@ -299,7 +299,7 @@ ol.how{margin:0;padding-left:22px}ol.how li{margin:6px 0}
   <p class="lead">A construção da estrutura começa em 19/01/2027, no Ipefy ou no plano B. Estes pontos precisam estar decididos até lá.</p>
   <div class="dec" id="dec"></div>
   <div class="grid2">
-   <div class="box"><h3>Cuidados na migração</h3><ul><li>Migrar só o que ainda vamos acompanhar</li><li>Revisar com o Alexandre os dados sensíveis</li><li>Levar também a página da transição e o cronograma de Descrição de Cargos, que estão no Notion</li><li>Fazer o backup completo antes de 31/03</li></ul></div>
+   <div class="box"><h3>Cuidados na migração</h3><ul><li>Nenhum processo é excluído: todos seguem na nova ferramenta, mas o histórico dos marcados como "só no backup" não é migrado</li><li>Revisar com o Alexandre os dados sensíveis</li><li>Levar também a página da transição e o cronograma de Descrição de Cargos, que estão no Notion</li><li>Fazer o backup completo antes de 31/03</li></ul></div>
    <div class="box"><h3>Ainda a confirmar no teste</h3><ul><li>Se o Ipefy calcula sozinho as datas de 40 e 80 dias ou se o cálculo continua na planilha</li><li>Se as notificações do Ipefy chegam como a Bianca pediu</li><li>Se os Guias de Trabalho da Central da Ipê podem receber os passo a passo, como o de R&amp;S</li></ul></div>
   </div>
  </div>
@@ -414,7 +414,7 @@ $('dec').innerHTML=[
  ['Critério de decisão','Validar as faixas de nota que definem Ipefy, Ipefy com ajustes ou ferramenta própria.'],
  ['Linha do tempo','Usamos o Calendário com início e fim, ou um cronograma fora da ferramenta?'],
  ['Organização por ano','Cada processo vira um board único com etiqueta de ano, ou um board por ciclo?'],
- ['O que vai só para o backup','Confirmar Feiras, Aniversariantes, Ipê Talk, Ipê Tour e Contínuas/processuais. Alguns ainda são usados.'],
+ ['Histórico que fica só no backup','Fechar a lista de processos que seguem sem levar o histórico, como Feiras, Aniversariantes, Ipê Talk, Ipê Tour e Contínuas/processuais.'],
  ['Páginas de passo a passo','Ficam nos Guias de Trabalho da Central da Ipê, ou em outro lugar?'],
  ['Lista das minhas tarefas','Usamos a Tabela filtrada por responsável ou pedimos a melhoria no board Evolução Ipefy?']].map(d=>`<div class="d"><h3>${d[0]}</h3><p>${d[1]}</p></div>`).join('');
 
