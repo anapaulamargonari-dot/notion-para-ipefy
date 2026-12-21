@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Notion para Ipefy</title>
-<meta name="claude:search" content="Página interativa com a proposta de trocar o Notion pelo Ipefy no time de Gestão de Pessoas, com uma ferramenta própria no Facilities como plano B. Mostra o uso atual do Notion, o que o Ipefy oferece, a comparação função a função, exemplos de automações clicáveis, o roteiro de teste com notas, os critérios de decisão e o cronograma. Fundo branco com texto azul-marinho e destaques em rosa e azul.">
+<meta name="claude:search" content="Página interativa com a proposta de trocar o Notion pelo Ipefy no time de Gestão de Pessoas, com uma ferramenta própria no Facilities como plano B. Mostra o uso atual do Notion, o que o Ipefy oferece, a comparação função a função, exemplos de automações clicáveis, o roteiro de teste com notas, os critérios de decisão e o cronograma. Traz um tutorial passo a passo para cada teste. Fundo branco com texto azul-marinho e destaques em rosa e azul.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap">
 <style>
@@ -217,7 +217,13 @@ ol.how{margin:0;padding-left:22px}ol.how li{margin:6px 0}
 .scale{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-top:18px}
 .scale div{border-radius:10px;padding:10px 6px;text-align:center;font-size:13px;color:#0a2540;font-weight:600}
 .scale b{display:block;font-size:24px}
-.funcs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.funcs{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.func details{flex:1}
+.func summary{cursor:pointer;font-weight:600;min-height:24px}
+.func ol{margin:8px 0 4px;padding-left:20px;color:var(--soft);font-size:15px}
+.func ol li{margin:4px 0}
+.opt{margin-left:8px;background:var(--warn);color:#2e1b00;font-size:12px;font-weight:700;padding:1px 8px;border-radius:99px;white-space:nowrap}
+.optnote{margin-top:12px;background:#fff6e5;border:1px solid #f0c068;border-radius:12px;padding:12px 14px;font-size:15px}
 .func{display:flex;gap:10px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px}
 .func input{width:20px;height:20px;margin-top:2px;accent-color:var(--pink);flex:none}
 .func label{cursor:pointer}
@@ -241,11 +247,12 @@ ol.how{margin:0;padding-left:22px}ol.how li{margin:6px 0}
      <li>Mova o card para Concluído.</li>
     </ol>
     <div class="scale" id="scale"></div>
+    <p class="optnote"><b>Automações é opcional.</b> É a etapa mais difícil. Se preferir não testar, escolha a nota "Não testei – preciso de apoio" e combine um horário com a Ana Paula.</p>
     <p style="margin-top:20px"><a class="btn" href="https://pipe.ipe.digital/pipes/74/board">Abrir o board de teste</a></p>
    </div>
    <div>
-    <h3>Meu andamento</h3>
-    <p class="small">Marque aqui o que você já testou. Fica salvo só neste navegador; a nota vai no card do Ipefy.</p>
+    <h3>Tutoriais e meu andamento</h3>
+    <p class="small">Clique em cada funcionalidade para ver o passo a passo; o mesmo tutorial está no card do Ipefy. Marque o que já testou: fica salvo só neste navegador, e a nota vai no card.</p>
     <div class="prog"><i id="bar"></i></div>
     <p class="small" id="cnt"></p>
     <div class="funcs" id="funcs"></div>
@@ -396,11 +403,12 @@ $('aco').innerHTML=['Adicionar ou remover etiqueta','Aplicar regras de SLA','Atr
 const cores=['#ffb3c6','#ffd89a','#e3ecf6','#b8e0ff','#a9ebc9'];
 $('scale').innerHTML=['Não atende','Atende pouco','Atende','Atende bem','Atende muito bem'].map((t,i)=>`<div style="background:${cores[i]}"><b>${i+1}</b>${t}</div>`).join('');
 
-const funcs=['Kanban e fases','Responsável, prioridade e data','Checklist e modelo de card','Calendário e Google Agenda','Tabela, filtros e busca','Comentários, @menções e anexos','Tarefas dentro de um projeto','Automações','Relatórios, painéis e SLA','Notificações e minhas tarefas'];
+const tut=[["Kanban e fases",false,["No Facilities, abra Ipefy no menu lateral e entre no board Teste do Ipefy – GP.","Na visão Kanban, ache os seus cards na coluna A testar. A lupa no topo busca pelo seu nome.","Arraste um card para Em teste. Outro jeito: abra o card e use \"Mover card para fase\", à direita.","Repare no rodapé do card: tempo no board, tempo na fase e dias sem atualização.","Compare com o quadro por status (A realizar, Em andamento, Concluído) do Notion."]],["Responsável, prioridade e data",false,["Abra este card clicando no título.","Role até \"Dados do card\".","Mude a prioridade (Baixa, Normal, Alta ou Urgente), ajuste a data de vencimento e clique em Salvar.","Volte ao Kanban e veja a contagem regressiva \"Vence em…\" no card.","Hoje cada card tem um responsável; a opção de mais de um está em desenvolvimento pelo TI."]],["Checklist e modelo de card",false,["No card, abra a aba Checklists.","Crie um checklist com 3 passos e marque um como feito.","Abra \"Formulário Inicial\" e as fases do card para ver os campos que ele já traz.","Para ver um modelo completo, abra um card do board Recrutamento e Seleção: a fase Divulgação já vem com checklist.","Avalie se isso substitui os modelos de card do Notion."]],["Calendário e Google Agenda",false,["Confira se o card tem data de vencimento (todos os cards do teste vencem em 18/01).","No topo do board, troque a visão de Kanban para Calendário.","Ache o card no dia 18/01.","Na visão Calendário, procure a opção de conectar o Google Agenda e veja se o card aparece na sua agenda.","Compare com a agenda e a linha do tempo do Notion."]],["Tabela, filtros e busca",false,["No topo do board, troque a visão para Tabela.","Clique no funil e filtre por responsável e por fase.","Use a lupa para buscar um card pelo título ou pelo número (#).","Pense em como você acharia uma ação do ano passado e se isso substitui as bases por ano do Notion."]],["Comentários, @menções e anexos",false,["No card, abra a aba Comentários.","Digite @ e o nome de uma colega, escolha na lista e clique em Enviar.","Cole um print direto na caixa de comentário (Ctrl+V).","Mova o card para Em teste e use o campo \"Anexo de teste\" para enviar um arquivo.","Pergunte à colega se ela recebeu o aviso da menção."]],["Tarefas dentro de um projeto",false,["Escolha um projeto real com várias tarefas, como GPTW, Ipê Tour ou Onboarding.","Neste card, monte as tarefas do projeto como checklist.","Para uma tarefa maior, crie um card novo pelo botão + do board.","Avalie se dá para acompanhar o projeto sem a linha do tempo do Notion."]],["Automações",true,["No board, clique na engrenagem (configurações) e abra a aba Automações.","Clique em Criar Automação e dê o nome \"Teste – seu nome\".","Em Gatilho, escolha Card Movido. Se houver condição de fase, escolha Concluído.","Em Ações, clique em Adicionar, escolha Enviar Notificação e selecione você.","Salve, mova um card seu para Concluído e veja se o aviso chega. O resultado aparece em Logs de Execução.","Esta etapa é opcional: se preferir não testar, escolha a nota \"Não testei – preciso de apoio\" e combine um horário com a Ana Paula."]],["Relatórios, painéis e SLA",false,["No topo do board, troque a visão para Relatórios e veja total de cards, em andamento, concluídos e cards por responsável.","Abra Painéis e tente montar um gráfico.","No board Recrutamento e Seleção, abra um card de vaga e veja o \"SLA da vaga (21 dias úteis)\".","Avalie se isso substitui o painel de OKR do Notion."]],["Notificações e minhas tarefas",false,["Veja se você recebeu aviso no Ipefy, no e-mail ou no Slack quando uma colega mencionou você ou quando um card seu mudou.","No topo do board, troque para Tabela e filtre por responsável igual a você.","Ordene pela data de vencimento.","Avalie se isso serve como a sua lista de tarefas."]]];
+const funcs=tut.map(t=>t[0]);
 let done=[];
 try{done=JSON.parse(localStorage.getItem('ipefy-teste')||'[]')}catch(e){done=[]}
 function upd(){$('bar').style.width=(done.length/funcs.length*100)+'%';$('cnt').textContent=`${done.length} de ${funcs.length} testadas`}
-$('funcs').innerHTML=funcs.map((f,i)=>`<div class="func"><input type="checkbox" id="f${i}" ${done.includes(i)?'checked':''}><label for="f${i}">${String(i+1).padStart(2,'0')} · ${f}</label></div>`).join('');
+$('funcs').innerHTML=tut.map((t,i)=>`<div class="func"><input type="checkbox" id="f${i}" aria-label="Testei ${t[0]}" ${done.includes(i)?'checked':''}><details><summary>${String(i+1).padStart(2,'0')} · ${t[0]}${t[1]?'<span class="opt">Opcional</span>':''}</summary><ol>${t[2].map(x=>`<li>${x}</li>`).join('')}</ol></details></div>`).join('');
 upd();
 $('funcs').addEventListener('change',e=>{const i=+e.target.id.slice(1);done=e.target.checked?[...new Set([...done,i])]:done.filter(x=>x!==i);try{localStorage.setItem('ipefy-teste',JSON.stringify(done))}catch(err){}upd()});
 
